@@ -126,7 +126,7 @@ body.mobile-menu-open{overflow:hidden}
 #caseBtn span{margin-left:5px}
 #caseBtn:hover{filter:brightness(1.06)}
 /* ---------- redesigned macOS frosted-glass Growth & Studio sidebar drawer ---------- */
-#drawer{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .24s ease}
+#drawer{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;transition:opacity .24s ease}
 #drawer.open{pointer-events:auto;opacity:1}
 #drawer-scrim{position:absolute;inset:0;background:rgba(26,18,44,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #drawer-panel{position:absolute;top:14px;right:14px;bottom:14px;width:min(492px,calc(100vw - 28px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(26px) saturate(165%);backdrop-filter:blur(26px) saturate(165%);border:1px solid rgba(136,73,238,.18);border-radius:26px;box-shadow:-20px 18px 64px rgba(30,20,52,.2),0 2px 10px rgba(36,27,53,.06);display:flex;flex-direction:column;overflow:hidden;transform:translateX(32px) scale(.985);transition:transform .3s cubic-bezier(.16,1,.3,1)}
@@ -218,6 +218,7 @@ body.mobile-menu-open{overflow:hidden}
 .reveal-ready [data-reveal][data-delay="2"]{transition-delay:.16s}
 .reveal-ready [data-reveal][data-delay="3"]{transition-delay:.24s}
 .reveal-ready [data-reveal].in{opacity:1;transform:translateY(0)}
+.reveal-ready .lp-stack-card.stack-entered [data-reveal]{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .reveal-ready [data-reveal]{opacity:1;transform:none;transition:none}
   #heroScrollCue i,.stage-next-link em{animation:none}
@@ -229,7 +230,7 @@ body.mobile-menu-open{overflow:hidden}
 .lp-stack-deck{position:relative;isolation:isolate;background:var(--bg)}
 .lp-stack-anchor{position:relative;height:0;width:100%;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:normal}
 .lp-sec.lp-stack-card{position:sticky;top:var(--nav-h);width:100%;max-width:none;margin:0;padding:0;min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:center;border-bottom:0;overflow:clip;background:var(--stack-bg,var(--bg));border-radius:30px 30px 0 0;box-shadow:0 -22px 54px -18px rgba(36,27,53,.14),0 -1px 0 rgba(36,27,53,.07);scroll-margin-top:0}
-.lp-sec.lp-stack-card#about{--stack-bg:#f5f3fa;border-radius:0;box-shadow:none}
+.lp-sec.lp-stack-card#about{--stack-bg:#f4f1fa;background:radial-gradient(58% 54% at 12% 16%,rgba(184,140,250,.22) 0%,rgba(184,140,250,0) 70%),radial-gradient(52% 48% at 88% 76%,rgba(136,73,238,.14) 0%,rgba(136,73,238,0) 68%),linear-gradient(180deg,#f5f2fb 0%,#f2eef9 100%);border-radius:0;box-shadow:none}
 .lp-sec.lp-stack-card#team{--stack-bg:#ffffff}
 .lp-sec.lp-stack-card#projects{--stack-bg:#f5f3fa;height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));justify-content:stretch;padding:0}
 .lp-sec.lp-stack-card#services{--stack-bg:#f6f4fb;height:calc(100vh - var(--nav-h));height:calc(100svh - var(--nav-h));justify-content:stretch;padding:0}
@@ -237,6 +238,8 @@ body.mobile-menu-open{overflow:hidden}
 .lp-sec.lp-stack-card#enquiry{--stack-bg:#ffffff}
 .lp-sec.lp-stack-card#faq{--stack-bg:#f5f3fa}
 .lp-stack-surface{width:100%;max-width:1240px;margin:0 auto;padding:44px 32px 52px;transform-origin:50% 8%;will-change:transform,border-radius}
+#about .lp-stack-surface{padding:18px 32px 124px}
+#enquiry .lp-stack-surface{padding:24px 32px 86px}
 #projects .lp-stack-surface,#services .lp-stack-surface{max-width:none;height:100%;padding:0;display:flex;flex-direction:column}
 #testimonials .lp-stack-surface{max-width:none;padding:56px 0 64px;display:flex;flex-direction:column;justify-content:center}
 .lp-stack-scrim{position:absolute;inset:0;background:#241b35;opacity:0;pointer-events:none;z-index:20;will-change:opacity}
@@ -247,8 +250,9 @@ body.mobile-menu-open{overflow:hidden}
 .lp-lead{font-size:16px;line-height:1.65;color:#453b59;max-width:58ch}
 .lp-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:34px}
 /* ---------- persistent transparent floating 3D chrome companion bot + speech callout ---------- */
-#companionBotCanvas{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:22;pointer-events:none;display:block}
-#botSpeechBubble{position:fixed;left:0;top:0;z-index:23;width:232px;pointer-events:none;opacity:0;transition:opacity .32s ease;will-change:transform}
+:root{--bot-scale:1;--bot-bubble-w:232px;--bot-canvas-opacity:1}
+#companionBotCanvas{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:22;pointer-events:none;display:block;opacity:var(--bot-canvas-opacity,1);transition:opacity .25s ease}
+#botSpeechBubble{position:fixed;left:0;top:0;z-index:23;width:var(--bot-bubble-w,232px);max-width:calc(100vw - 24px);pointer-events:none;opacity:0;transition:opacity .32s ease;will-change:transform}
 #botSpeechBubble.ready{opacity:1}
 .bot-speech-card{position:relative;padding:9px 12px 10px;border-radius:15px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(136,73,238,.18);box-shadow:0 14px 32px -12px rgba(36,27,53,.16),0 2px 8px rgba(36,27,53,.05);display:flex;flex-direction:column;gap:4px;will-change:transform,opacity;transition:border-color .24s ease,box-shadow .24s ease}
 #botSpeechBubble.speech-glitch .bot-speech-card{border-color:rgba(136,73,238,.52);box-shadow:0 0 0 3px rgba(136,73,238,.12),0 14px 34px -10px rgba(136,73,238,.34);animation:speechAuraFlash .68s ease-out}
@@ -273,24 +277,67 @@ body.mobile-menu-open{overflow:hidden}
 .bot-sound-btn.muted{color:var(--mid);opacity:.72}
 .bot-sound-btn.muted .ico-on{display:none}
 .bot-sound-btn.muted .ico-off{display:block}
+.bot-hide-btn{display:none;pointer-events:auto;width:19px;height:19px;place-items:center;border:1px solid rgba(36,27,53,.1);border-radius:6px;background:rgba(245,243,250,.92);color:var(--mid);font:500 12px/1 'Inter Tight',system-ui,sans-serif;cursor:pointer;transition:background .16s,color .16s}
+.bot-hide-btn:hover{background:var(--surface-tint);color:var(--violet)}
+#botSpeechBubble.mobile-collapsed{opacity:0!important;pointer-events:none!important}
 .bot-speech-text{font-size:12px;line-height:1.38;color:var(--ink);letter-spacing:-.005em}
-.lp-intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:stretch}
-.lp-intro-copy{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.lp-intro-subhead{font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.18;color:var(--ink);max-width:26ch}
-.lp-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.lp-btn-pri{padding:13px 26px;background:linear-gradient(135deg,#8f52f4 0%,#7334dc 100%);color:#ffffff;border:0;border-radius:999px;font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-violet);transition:transform .18s ease,filter .18s ease}
-.lp-btn-pri:hover{transform:translateY(-1px);filter:brightness(1.05)}
-.lp-btn-sec{padding:12px 20px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm);transition:color .18s,border-color .18s,background .18s,transform .18s}
-.lp-btn-sec:hover{color:var(--violet);border-color:var(--violet-line);background:var(--surface-tint);transform:translateY(-1px)}
-.lp-retainer{background:var(--surface);border:1px solid rgba(136,73,238,.2);border-radius:24px;box-shadow:var(--shadow-card);padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.lp-retainer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.lp-retainer-head strong{font-size:16px;font-weight:600;color:var(--ink)}
-.lp-retainer-head span{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--violet);padding:5px 10px;border-radius:999px;background:var(--surface-tint)}
-.lp-proof-row{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.lp-proof-cell{padding:24px 22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:6px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.lp-proof-cell:hover{transform:translateY(-3px);border-color:var(--violet-line);box-shadow:var(--shadow-hover)}
-.lp-proof-cell strong{font-size:32px;font-weight:600;letter-spacing:-.03em;color:var(--violet);font-variant-numeric:tabular-nums}
-.lp-proof-cell span{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--mid)}
+/* ---------- 01 · Inside Kyron Productions — macOS Frosted-Glass Studio Sheet ---------- */
+.about-head-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);align-items:end;gap:40px;margin-bottom:22px}
+.about-head-title .lp-kicker{margin-bottom:8px}
+.about-head-title .lp-h2{font-size:clamp(30px,3.25vw,44px);line-height:1.06;letter-spacing:-.035em;max-width:20ch}
+.about-head-aside{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:3px}
+.about-loc-line{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--violet)}
+.about-head-aside .lp-lead{font-size:14.5px;line-height:1.58;color:#4a4060;max-width:44ch}
+.about-glass-sheet{position:relative;border-radius:26px;background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(28px) saturate(175%);backdrop-filter:blur(28px) saturate(175%);border:1px solid rgba(136,73,238,.16);box-shadow:0 28px 64px -26px rgba(30,20,52,.17),0 2px 10px rgba(36,27,53,.05),inset 0 1px 0 rgba(255,255,255,.94);overflow:hidden}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(360px,.86fr);align-items:stretch}
+.about-rhythm-col{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.about-pane-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 26px;background:linear-gradient(180deg,rgba(246,241,254,.72) 0%,rgba(255,255,255,.32) 100%);border-bottom:1px solid var(--line)}
+.about-pane-label{font-size:13.5px;font-weight:600;letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
+.about-pane-sub{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);white-space:nowrap}
+.rhythm-list{display:flex;flex-direction:column}
+.rhythm-row{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 26px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;color:var(--ink);transition:background .2s cubic-bezier(.16,1,.3,1)}
+.rhythm-row:hover{background:rgba(136,73,238,.045)}
+.rhythm-row[aria-selected="true"]{background:linear-gradient(90deg,rgba(136,73,238,.09) 0%,rgba(136,73,238,.025) 100%)}
+.rhythm-row:focus-visible{outline:2px solid var(--violet);outline-offset:-2px}
+.rhythm-num{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(36,27,53,.05);font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--mid);font-variant-numeric:tabular-nums;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.rhythm-row:hover .rhythm-num{background:rgba(136,73,238,.12);color:var(--violet)}
+.rhythm-row[aria-selected="true"] .rhythm-num{background:linear-gradient(135deg,#8f52f4 0%,#7334dc 100%);color:#ffffff;box-shadow:0 6px 14px -4px rgba(136,73,238,.45)}
+.rhythm-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rhythm-title{font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:1.2;color:var(--ink)}
+.rhythm-phase{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);transition:color .18s ease}
+.rhythm-row[aria-selected="true"] .rhythm-phase{color:var(--violet)}
+.rhythm-cadence{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;color:var(--mid);white-space:nowrap}
+.rhythm-detail-box{padding:16px 26px 14px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
+.rhythm-detail-text{font-size:14px;line-height:1.6;color:#4a4060;max-width:56ch}
+.rhythm-detail-meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:10px;border-top:1px solid var(--line);font:500 11px 'IBM Plex Mono',monospace;color:var(--mid)}
+.rhythm-detail-meta strong{color:var(--ink);font:600 12.5px 'Inter Tight',system-ui,sans-serif;letter-spacing:-.01em;text-align:right}
+.about-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 26px 16px;border-top:1px solid var(--line);background:rgba(250,248,254,.55)}
+.lp-btn-pri{padding:10px 20px;background:linear-gradient(135deg,#241b35 0%,#352354 100%);color:#ffffff;border:1px solid rgba(36,27,53,.14);border-radius:12px;font:600 12.5px 'Inter Tight',system-ui,sans-serif;letter-spacing:-.005em;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(34,26,51,.36);transition:background .2s ease,border-color .2s ease,transform .2s cubic-bezier(.16,1,.3,1)}
+.lp-btn-pri:hover{background:linear-gradient(135deg,#8f52f4 0%,#7334dc 100%);border-color:var(--violet);transform:translateY(-1px)}
+.lp-btn-sec{padding:10px 18px;background:rgba(255,255,255,.86);color:var(--ink);border:1px solid rgba(136,73,238,.22);border-radius:12px;font:600 12.5px 'Inter Tight',system-ui,sans-serif;letter-spacing:-.005em;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm);transition:color .18s,border-color .18s,background .18s,transform .18s}
+.lp-btn-sec:hover{color:var(--violet);border-color:var(--violet);background:#ffffff;transform:translateY(-1px)}
+.studio-retainer{background:linear-gradient(180deg,rgba(247,242,255,.72) 0%,rgba(255,255,255,.52) 100%);border-left:1px solid var(--line);padding:18px 26px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.retainer-head{display:flex;flex-direction:column;gap:11px}
+.retainer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.retainer-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:13px;background:rgba(243,236,254,.86);border:1px solid rgba(136,73,238,.15);flex:1;min-width:210px}
+.retainer-tabs button{border:0;border-radius:9px;padding:7px 10px;background:transparent;color:var(--mid);font:600 12px 'Inter Tight',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .18s cubic-bezier(.16,1,.3,1),color .18s ease,box-shadow .18s ease}
+.retainer-tabs button:hover{color:var(--ink)}
+.retainer-tabs button[aria-pressed="true"]{background:linear-gradient(135deg,#8f52f4 0%,#7334dc 100%);color:#ffffff;box-shadow:0 6px 16px -4px rgba(136,73,238,.42)}
+.retainer-meta-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.retainer-title{font-size:20px;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+.retainer-badge{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--violet);white-space:nowrap}
+.retainer-summary{font-size:13.5px;line-height:1.5;color:#4f4564;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.retainer-rows{display:flex;flex-direction:column}
+.retainer-rows .pkg-row{padding:8px 0;font-size:13.5px}
+.retainer-rows .pkg-row strong{font:600 12.5px 'IBM Plex Mono',monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.studio-retainer .dr-cta{border-radius:13px;padding:12px 18px;font:600 13px 'Inter Tight',system-ui,sans-serif;letter-spacing:-.005em}
+.lp-proof-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(249,246,254,.58)}
+.lp-proof-cell{padding:14px 26px;display:flex;flex-direction:column;gap:2px;position:relative;transition:background .2s ease}
+.lp-proof-cell + .lp-proof-cell{border-left:1px solid var(--line)}
+.lp-proof-cell:hover{background:rgba(255,255,255,.55)}
+.lp-proof-cell strong{font-size:clamp(22px,2.1vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.08;color:var(--ink);font-variant-numeric:tabular-nums}
+.lp-proof-cell:first-child strong,.lp-proof-cell:last-child strong{color:var(--violet)}
+.lp-proof-cell span{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid)}
 /* ---------- 02 · Meet the Team — Editorial Portrait Spotlight & Cast Roster ---------- */
 .team-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:30px}
 .team-head-controls{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
@@ -566,24 +613,46 @@ body.kp-lightbox-open{overflow:hidden}
   .cli-card{width:100%;transition:none}
   .cli-card:hover,.cli-card:focus-within{transform:none}
 }
-.lp-cta-box{background:linear-gradient(135deg,#f3ecfe 0%,#ffffff 52%,#efe7fe 100%);border:1px solid rgba(136,73,238,.22);border-radius:28px;box-shadow:var(--shadow-card);padding:48px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}
-.lp-cta-copy{display:flex;flex-direction:column;gap:20px}
-.lp-cta-meta{padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font:400 13px 'IBM Plex Mono',monospace;color:var(--mid)}
-.lp-cta-meta strong{color:var(--ink);font-weight:500}
-.lp-form{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:28px;display:flex;flex-direction:column;gap:16px}
-.lp-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lp-form textarea{padding:11px 14px;background:#faf8fd;border:1px solid rgba(36,27,53,.14);border-radius:12px;color:var(--ink);font:400 13.5px 'Inter Tight',system-ui,sans-serif;resize:vertical;min-height:84px;transition:border-color .18s,box-shadow .18s,background .18s}
-.lp-form textarea:focus{outline:none;background:var(--surface);border-color:var(--violet);box-shadow:0 0 0 3.5px rgba(136,73,238,.16)}
-.lp-social-block{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
-.lp-social-label{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--violet)}
+/* ---------- 06 · Start an Enquiry — Editorial Production Intake Desk ---------- */
+.enq-desk{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:48px;align-items:start}
+.enq-dossier{display:flex;flex-direction:column;gap:17px;min-width:0}
+.enq-ledger{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.enq-ledger-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.enq-ledger-row span{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--mid)}
+.enq-ledger-row strong,.enq-ledger-row a{font:500 13.5px 'Inter Tight',system-ui,sans-serif;color:var(--ink);text-decoration:none;word-break:break-word}
+.enq-ledger-row a{border-bottom:1px solid var(--violet-line);padding-bottom:1px;transition:color .18s,border-color .18s}
+.enq-ledger-row a:hover{color:var(--violet);border-bottom-color:var(--violet)}
+.enq-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.enq-step{padding:11px 12px;border-radius:12px;background:#faf8fd;border:1px solid rgba(36,27,53,.08);display:flex;flex-direction:column;gap:3px}
+.enq-step em{font:600 10px 'IBM Plex Mono',monospace;font-style:normal;letter-spacing:.1em;color:var(--violet)}
+.enq-step span{font:500 12.5px 'Inter Tight',system-ui,sans-serif;color:var(--ink);line-height:1.25}
+.lp-social-block{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.lp-social-label{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--mid)}
 .social-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.social-link{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.04em;box-shadow:var(--shadow-sm);transition:border-color .18s,color .18s,background .18s,transform .2s}
-.social-link svg{width:15px;height:15px;flex-shrink:0}
-.social-link:hover{border-color:var(--violet-line);color:var(--violet);background:var(--surface-tint);transform:translateY(-2px)}
+.social-link{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border:1px solid rgba(36,27,53,.13);border-radius:10px;background:#ffffff;color:var(--ink);text-decoration:none;font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.03em;transition:border-color .18s,color .18s,background .18s,transform .2s cubic-bezier(.16,1,.3,1)}
+.social-link svg{width:14px;height:14px;flex-shrink:0}
+.social-link:hover{border-color:var(--violet);color:var(--violet);background:#faf8fd;transform:translateY(-1px)}
 .social-icon-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .social-icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .18s,color .18s,background .18s,transform .2s}
 .social-icon-btn svg{width:16px;height:16px}
 .social-icon-btn:hover{border-color:var(--violet);background:var(--violet);color:#ffffff;transform:translateY(-2px)}
+.lp-form{background:#faf8fd;border:1px solid rgba(36,27,53,.11);border-radius:22px;box-shadow:0 22px 50px -28px rgba(36,27,53,.16),0 1px 3px rgba(36,27,53,.04);padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.enq-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.enq-sheet-live{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.enq-sheet-sla{display:inline-flex;align-items:center;gap:6px;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--violet);white-space:nowrap;flex-shrink:0}
+.enq-sheet-sla i{width:6px;height:6px;border-radius:999px;background:var(--violet);display:inline-block}
+.lp-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lp-form .dr-field{gap:6px}
+.lp-form .dr-field label{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--mid)}
+.lp-form .dr-field input,.lp-form .dr-field select{background:#ffffff;border:1px solid rgba(36,27,53,.13);border-radius:11px;padding:10px 13px;font-size:13.5px}
+.lp-form .dr-field input:focus,.lp-form .dr-field select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(136,73,238,.14)}
+.lp-form .dr-chips{gap:7px}
+.lp-form .dr-chips button{border-radius:10px;padding:8px 13px;background:#ffffff;border:1px solid rgba(36,27,53,.13);font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em}
+.lp-form .dr-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#ffffff}
+.lp-form textarea{padding:10px 13px;background:#ffffff;border:1px solid rgba(36,27,53,.13);border-radius:11px;color:var(--ink);font:400 13.5px 'Inter Tight',system-ui,sans-serif;resize:vertical;min-height:72px;transition:border-color .18s,box-shadow .18s,background .18s}
+.lp-form textarea:focus{outline:none;background:#ffffff;border-color:var(--violet);box-shadow:0 0 0 3px rgba(136,73,238,.14)}
+.lp-form .dr-cta{border-radius:12px;padding:13px 20px;background:var(--ink);border:1px solid var(--ink);box-shadow:0 12px 26px -12px rgba(36,27,53,.38);font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+.lp-form .dr-cta:hover{background:var(--violet);border-color:var(--violet)}
 .lp-faq-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:start}
 .lp-faq-aside{position:sticky;top:96px;display:flex;flex-direction:column;gap:18px}
 .lp-faq-jump{align-self:flex-start;margin-top:6px;padding:10px 18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;cursor:pointer;box-shadow:var(--shadow-sm);transition:color .18s,border-color .18s,background .18s,transform .18s}
@@ -624,7 +693,10 @@ body.kp-lightbox-open{overflow:hidden}
 .lp-foot-top:hover{border-color:var(--violet);background:var(--violet);color:#ffffff;transform:translateY(-1px)}
 .lp-foot-bottom{max-width:1240px;margin:0 auto;padding:20px 32px 32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12px 'IBM Plex Mono',monospace;color:var(--mid)}
 @media (max-width:960px){
-  .lp-intro-grid,.lp-cta-box,.lp-faq-grid,.team-spotlight-layout{grid-template-columns:1fr}
+  .about-head-row,.about-grid,.enq-desk,.lp-faq-grid,.team-spotlight-layout{grid-template-columns:1fr}
+  .about-head-row{gap:16px;margin-bottom:22px}
+  .about-head-aside{padding-bottom:0}
+  .studio-retainer{border-left:0;border-top:1px solid var(--line)}
   .team-head-controls{align-items:flex-start}
   .team-stage{min-height:360px;max-height:420px}
   .lp-sec.lp-stack-card#services{height:auto;min-height:calc(100svh - var(--nav-h))}
@@ -638,6 +710,8 @@ body.kp-lightbox-open{overflow:hidden}
   .lp-faq-aside{position:static}
   .lp-proj-card.wide,.lp-proj-card.narrow{grid-column:span 12}
   .lp-proof-row{grid-template-columns:repeat(2,1fr)}
+  .lp-proof-cell:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+  .lp-proof-cell:nth-child(4){border-top:1px solid var(--line)}
   .lp-footer{grid-template-columns:repeat(2,1fr);gap:32px}
   #projViewBubble{display:none}
 }
@@ -650,9 +724,16 @@ body.kp-lightbox-open{overflow:hidden}
   .site-links{display:none}
   .site-nav-menu{display:inline-flex;align-items:center;padding:7px 11px;font-size:11.5px}
   .lp-nav-cta{padding:8px 13px;font-size:12px}
-  #botSpeechBubble{width:214px}
-  .bot-speech-card{padding:9px 11px 10px;border-radius:14px}
-  .bot-speech-text{font-size:11.5px}
+  #companionBotCanvas{filter:drop-shadow(0 3px 8px rgba(36,27,53,.1))}
+  #botSpeechBubble{width:var(--bot-bubble-w);max-width:calc(100vw - 68px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .bot-speech-card{padding:6px 8px 7px;border-radius:12px;gap:2px;background:rgba(255,255,255,.94);box-shadow:0 8px 22px -10px rgba(36,27,53,.18)}
+  .bot-speech-name,.bot-speech-badge{font-size:9px}
+  .bot-speech-ctrl{gap:4px}
+  .bot-wave{height:9px}
+  .bot-sound-btn{width:19px;height:19px;border-radius:6px}
+  .bot-sound-btn svg{width:10px;height:10px}
+  .bot-hide-btn{display:grid}
+  .bot-speech-text{font-size:10px;line-height:1.26;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #loc{display:none}
   #stageCue{left:14px;right:14px;bottom:16px;grid-template-columns:auto 1fr;gap:10px}
   .stage-pager button{width:34px;height:34px;border-radius:10px}
@@ -668,8 +749,23 @@ body.kp-lightbox-open{overflow:hidden}
   #caseBtn{padding:8px 12px;font-size:9.5px}
   #stageBridge{padding:24px 14px 36px}
   .lp-sec{padding:56px 18px}
-  #about.lp-sec{padding-top:48px}
-  .lp-sec-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:28px}
+  #about.lp-sec{padding-top:0}
+  .lp-sec-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:24px}
+  .about-head-row{gap:14px;margin-bottom:18px}
+  .about-glass-sheet{border-radius:20px}
+  .about-pane-bar{padding:13px 18px}
+  .about-pane-sub{font-size:10px}
+  .rhythm-row{padding:14px 18px;gap:12px;grid-template-columns:30px minmax(0,1fr)}
+  .rhythm-cadence{display:none}
+  .rhythm-title{font-size:16px}
+  .rhythm-detail-box{padding:16px 18px;gap:12px}
+  .rhythm-detail-meta{flex-direction:column;align-items:flex-start;gap:4px}
+  .rhythm-detail-meta strong{text-align:left}
+  .about-actions{padding:14px 18px 16px}
+  .about-actions .lp-btn-pri,.about-actions .lp-btn-sec{width:100%;min-height:44px;text-align:center}
+  .studio-retainer{padding:18px}
+  .studio-retainer .dr-cta{min-height:44px}
+  .lp-proof-cell{padding:14px 16px}
   .reels-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .team-head-row{gap:16px;margin-bottom:20px}
   .team-spotlight-layout{gap:20px}
@@ -692,21 +788,23 @@ body.kp-lightbox-open{overflow:hidden}
   .audit-theater{padding:20px 18px;border-radius:20px}
   #srvDock{bottom:14px;padding:5px 6px}
   .srv-dock-brand,.srv-dock-audit-btn{display:none}
-  .lp-retainer,.lp-proj-card,.lp-srv-card{border-radius:20px}
-  .lp-proof-cell{border-radius:18px;padding:20px 18px}
-  .lp-cta-box{padding:24px 18px;gap:28px;border-radius:22px}
-  .lp-form{padding:20px 16px;border-radius:18px}
+  .enq-desk{gap:26px}
+  .enq-steps{grid-template-columns:1fr;gap:8px}
+  .enq-ledger-row{grid-template-columns:82px minmax(0,1fr);gap:10px}
+  .lp-form{padding:18px 16px;border-radius:18px}
+  .enq-sheet-head{flex-direction:column;align-items:flex-start;gap:4px}
   .lp-form-row{grid-template-columns:1fr}
   .lp-faq-grid{gap:28px}
   .faq-item{border-radius:16px}
   .faq-trigger{padding:18px 16px;grid-template-columns:28px 1fr 26px;gap:10px}
   .faq-q{font-size:15.5px}
   .faq-body{padding:0 16px 20px 54px}
-  .lp-footer{grid-template-columns:1fr;padding:44px 18px 28px;gap:28px}
-  .lp-foot-bottom{padding:18px 18px 28px;font-size:11px}
-  :root{--nav-h:58px}
+  .lp-footer{grid-template-columns:1fr;padding:44px 18px 82px;gap:28px}
+  .lp-foot-bottom{padding:18px 18px 74px;font-size:11px}
+  :root{--nav-h:58px;--bot-scale:.84;--bot-bubble-w:min(168px,calc(100vw - 74px));--bot-canvas-opacity:.95}
   .lp-sec.lp-stack-card{border-radius:22px 22px 0 0}
-  .lp-stack-surface{padding:28px 16px 36px}
+  .lp-stack-surface,#about .lp-stack-surface,#enquiry .lp-stack-surface{padding:28px 16px calc(68px + env(safe-area-inset-bottom,0px))}
+  #testimonials .lp-stack-surface{padding:36px 0 calc(78px + env(safe-area-inset-bottom,0px))}
   .lp-stack-deck > #siteFooter{border-radius:22px 22px 0 0}
   .kp-side-label{display:none}
   .kp-idx-grid{grid-template-columns:1fr;padding:0 16px 24px;gap:18px}
@@ -719,6 +817,17 @@ body.kp-lightbox-open{overflow:hidden}
   .kp-dock-tab.active .kp-dock-lbl{max-width:82px;font-size:14.5px}
   #kpLightbox{padding:14px}
   .kp-lb-body{padding:16px 18px 18px}
+}
+@media (max-width:480px){
+  :root{--bot-scale:.72;--bot-bubble-w:min(156px,calc(100vw - 64px));--bot-canvas-opacity:.92}
+  .bot-speech-card{padding:5px 7px;border-radius:10px}
+  .bot-speech-name,.bot-speech-badge{font-size:8.5px}
+  .bot-speech-text{font-size:9.8px;line-height:1.24}
+}
+@media (max-width:360px),(max-width:760px) and (max-height:620px){
+  :root{--bot-scale:.62;--bot-bubble-w:min(142px,calc(100vw - 58px));--bot-canvas-opacity:.86}
+  .bot-speech-card{padding:4px 6px;border-radius:9px}
+  .bot-speech-text{font-size:9.4px;line-height:1.2}
 }
 @media (max-width:1024px) and (min-width:641px){
   .kp-side-label{display:none}
@@ -774,6 +883,7 @@ body.kp-lightbox-open{overflow:hidden}
           <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
         </button>
+        <button type="button" class="bot-hide-btn" id="botBubbleHideBtn" aria-label="Hide Kyro caption" title="Hide caption">×</button>
       </div>
     </div>
     <p class="bot-speech-text" id="botSpeechText">Hi! I'm Kyro — scroll down to watch our films fly in 3D!</p>
@@ -870,45 +980,97 @@ body.kp-lightbox-open{overflow:hidden}
   <div class="lp-stack-anchor" data-stack-anchor="about" aria-hidden="true"></div>
   <section class="lp-sec lp-stack-card" id="about" aria-labelledby="about-heading">
     <div class="lp-stack-surface">
-    <div class="lp-sec-head" data-reveal>
-      <div>
+    <div class="about-head-row" data-reveal>
+      <div class="about-head-title">
         <div class="lp-kicker">01 · Inside Kyron Productions</div>
         <h2 class="lp-h2" id="about-heading">We grow brands through <em>film, strategy,</em> and weekly shipping.</h2>
       </div>
-      <p class="lp-lead">Our Bhilai &amp; Raipur crew unites creative direction, in-house production, and paid acquisition on one weekly cadence built for measurable growth.</p>
+      <div class="about-head-aside">
+        <span class="about-loc-line">Bhilai &amp; Raipur · 100% In-House Crew</span>
+        <p class="lp-lead">Directors, editors, media buyers, and SEO strategists operating under one roof — turning weekly creative output into measurable pipeline.</p>
+      </div>
     </div>
 
-    <div class="lp-intro-grid">
-      <div class="lp-intro-copy" data-reveal>
-        <div>
-          <h3 class="lp-intro-subhead">One in-house crew shooting, editing, and scaling every week.</h3>
-          <p class="lp-lead" style="margin-top:16px">Instead of handing briefs across disconnected freelancers, our directors, editors, media buyers, and SEO strategists shoot, edit, publish, and optimize under one roof in Bhilai &amp; Raipur — turning creative output into measurable pipeline.</p>
+    <div class="about-glass-sheet" data-reveal data-delay="1">
+      <div class="about-grid">
+        <div class="about-rhythm-col">
+          <div class="about-pane-bar">
+            <span class="about-pane-label">Weekly Operating Loop</span>
+            <span class="about-pane-sub">01 — 03</span>
+          </div>
+          <div class="rhythm-list" id="aboutRhythmList" role="tablist" aria-label="Kyron weekly studio operating loop">
+            <button type="button" class="rhythm-row" role="tab" data-rhythm-id="shoot" aria-selected="true">
+              <span class="rhythm-num">01</span>
+              <span class="rhythm-main">
+                <span class="rhythm-phase">CAPTURE</span>
+                <span class="rhythm-title">In-house cinema &amp; hook shoots</span>
+              </span>
+              <span class="rhythm-cadence">WEEK 01 · ON LOCATION</span>
+            </button>
+            <button type="button" class="rhythm-row" role="tab" data-rhythm-id="edit" aria-selected="false">
+              <span class="rhythm-num">02</span>
+              <span class="rhythm-main">
+                <span class="rhythm-phase">POST &amp; MOTION</span>
+                <span class="rhythm-title">Retention cuts, colour &amp; sound</span>
+              </span>
+              <span class="rhythm-cadence">48H TURNAROUND</span>
+            </button>
+            <button type="button" class="rhythm-row" role="tab" data-rhythm-id="scale" aria-selected="false">
+              <span class="rhythm-num">03</span>
+              <span class="rhythm-main">
+                <span class="rhythm-phase">DISTRIBUTION</span>
+                <span class="rhythm-title">Paid ads, organic &amp; clear reporting</span>
+              </span>
+              <span class="rhythm-cadence">WEEKLY SHIPPING</span>
+            </button>
+          </div>
+
+          <div class="rhythm-detail-box" id="aboutRhythmDetailBox" aria-live="polite">
+            <p class="rhythm-detail-text" id="aboutRhythmDetail">Directors, camera crew, lighting, and talent prep run under one roof across Bhilai &amp; Raipur — zero freelancer handoffs.</p>
+            <div class="rhythm-detail-meta">
+              <span>OUTPUT</span>
+              <strong id="aboutRhythmDeliverable">Full monthly raw bank + hook variations</strong>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <button type="button" class="lp-btn-pri" id="introEnquiryBtn">Schedule Discovery Call →</button>
+            <button type="button" class="lp-btn-sec" id="introPackagesBtn">Compare Growth Packages</button>
+          </div>
         </div>
-        <div class="lp-actions">
-          <button type="button" class="lp-btn-pri" id="introEnquiryBtn">Schedule Discovery Call →</button>
-          <button type="button" class="lp-btn-sec" id="introPackagesBtn">Compare Growth Packages</button>
+
+        <div class="studio-retainer" aria-label="Interactive studio retainer comparison">
+          <div class="retainer-head">
+            <div class="retainer-top">
+              <div class="retainer-tabs" id="aboutTierTabs" role="group" aria-label="Select studio retainer tier">
+                <button type="button" data-about-tier="starter" aria-pressed="false">Starter</button>
+                <button type="button" data-about-tier="growth" aria-pressed="true">Growth</button>
+                <button type="button" data-about-tier="scale" aria-pressed="false">Scale</button>
+              </div>
+            </div>
+            <div class="retainer-meta-line">
+              <span class="retainer-title" id="aboutTierTitle">Growth Retainer</span>
+              <span class="retainer-badge" id="aboutTierBadge">MOST BOOKED</span>
+            </div>
+            <p class="retainer-summary" id="aboutTierSummary">Full-stack weekly Reels, ad hooks, and feed authority built for measurable pipeline.</p>
+            <div class="retainer-rows" id="aboutTierRows">
+              <div class="pkg-row"><span>Reels &amp; Short-Form Film</span><strong>8 / month</strong></div>
+              <div class="pkg-row"><span>Static Design Posts</span><strong>8 / month</strong></div>
+              <div class="pkg-row"><span>Stories &amp; Page Handling</span><strong>Included</strong></div>
+              <div class="pkg-row"><span>In-House Shoot Day</span><strong>1 / month</strong></div>
+              <div class="pkg-row"><span>Performance Reporting</span><strong>Monthly PDF</strong></div>
+            </div>
+          </div>
+          <button type="button" class="dr-cta" id="introGrowthCta">Book Growth Plan →</button>
         </div>
       </div>
-      <div class="lp-retainer" aria-label="Most booked growth package" data-reveal data-delay="1">
-        <div class="lp-retainer-head">
-          <strong>Growth Retainer</strong>
-          <span>MOST BOOKED</span>
-        </div>
-        <div>
-          <div class="pkg-row"><span>Reels &amp; Short-Form Film</span><strong>8 / month</strong></div>
-          <div class="pkg-row"><span>Static Design Posts</span><strong>8 / month</strong></div>
-          <div class="pkg-row"><span>Stories &amp; Page Handling</span><strong>Included</strong></div>
-          <div class="pkg-row"><span>In-House Shoot Day</span><strong>1 / month</strong></div>
-          <div class="pkg-row"><span>Performance Reporting</span><strong>Monthly PDF</strong></div>
-        </div>
-        <button type="button" class="dr-cta" id="introGrowthCta">BOOK GROWTH PLAN →</button>
+
+      <div class="lp-proof-row" id="studioProofRow" aria-label="Studio track record">
+        <div class="lp-proof-cell"><strong data-count="12" data-suffix="+">12+</strong><span>BRANDS HANDLED</span></div>
+        <div class="lp-proof-cell"><strong data-count="60" data-suffix="+">60+</strong><span>POSTS PUBLISHED</span></div>
+        <div class="lp-proof-cell"><strong data-count="7" data-suffix="">7</strong><span>INDUSTRIES SERVED</span></div>
+        <div class="lp-proof-cell"><strong data-count="100" data-suffix="%">100%</strong><span>IN-HOUSE PRODUCTION</span></div>
       </div>
-    </div>
-    <div class="lp-proof-row" id="studioProofRow" aria-label="Studio track record" data-reveal>
-      <div class="lp-proof-cell"><strong data-count="12" data-suffix="+">12+</strong><span>BRANDS HANDLED</span></div>
-      <div class="lp-proof-cell"><strong data-count="60" data-suffix="+">60+</strong><span>POSTS PUBLISHED</span></div>
-      <div class="lp-proof-cell"><strong data-count="7" data-suffix="">7</strong><span>INDUSTRIES SERVED</span></div>
-      <div class="lp-proof-cell"><strong data-count="100" data-suffix="%">100%</strong><span>IN-HOUSE PRODUCTION</span></div>
     </div>
     </div>
   </section>
@@ -1168,18 +1330,37 @@ body.kp-lightbox-open{overflow:hidden}
   <div class="lp-stack-anchor" data-stack-anchor="enquiry" aria-hidden="true"></div>
   <section class="lp-sec lp-stack-card" id="enquiry" aria-labelledby="enquiry-heading">
     <div class="lp-stack-surface">
-    <div class="lp-cta-box" data-reveal>
-      <div class="lp-cta-copy">
-        <div class="lp-kicker" style="margin-bottom:0">06 · Start an Enquiry</div>
-        <h2 class="lp-h2" id="enquiry-heading">Ready to grow your brand with an <em>in-house crew?</em></h2>
-        <p class="lp-lead">Share your goals and target timeline. Our production and growth leads in Bhilai &amp; Raipur respond within 24 hours with a tailored scope and shoot calendar.</p>
-        <div class="lp-cta-meta">
-          <div><strong>STUDIO</strong> · Bhilai &amp; Raipur, Chhattisgarh</div>
-          <div><strong>DIRECT</strong> · <a href="mailto:kyronproductions02@gmail.com" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--violet-line)">kyronproductions02@gmail.com</a></div>
-          <div><strong>RESPONSE</strong> · Within 1 business day</div>
+    <div class="enq-desk" data-reveal>
+      <div class="enq-dossier">
+        <div>
+          <div class="lp-kicker" style="margin-bottom:12px">06 · Start an Enquiry</div>
+          <h2 class="lp-h2" id="enquiry-heading">Ready to grow your brand with an <em>in-house crew?</em></h2>
+          <p class="lp-lead" style="margin-top:14px">Share your goals and target timeline. Our production and growth leads in Bhilai &amp; Raipur reply within 24 hours with a tailored scope and shoot calendar.</p>
         </div>
+
+        <div class="enq-ledger" aria-label="Studio contact details">
+          <div class="enq-ledger-row">
+            <span>STUDIO BASE</span>
+            <strong>Bhilai &amp; Raipur, Chhattisgarh</strong>
+          </div>
+          <div class="enq-ledger-row">
+            <span>DIRECT DESK</span>
+            <a href="mailto:kyronproductions02@gmail.com">kyronproductions02@gmail.com</a>
+          </div>
+          <div class="enq-ledger-row">
+            <span>TURNAROUND</span>
+            <strong>Tailored scope &amp; shoot calendar in 24h</strong>
+          </div>
+        </div>
+
+        <div class="enq-steps" aria-label="Onboarding steps">
+          <div class="enq-step"><em>01 · BRIEF</em><span>Share goals &amp; scope</span></div>
+          <div class="enq-step"><em>02 · CALL</em><span>20-min strategy sync</span></div>
+          <div class="enq-step"><em>03 · SHOOT</em><span>Lock monthly calendar</span></div>
+        </div>
+
         <div class="lp-social-block">
-          <div class="lp-social-label">FOLLOW &amp; CONNECT</div>
+          <div class="lp-social-label">DIRECT CHANNELS</div>
           <div class="social-row">
             <a class="social-link" href="https://instagram.com/kyron.productions" target="_blank" rel="noopener noreferrer" aria-label="Kyron Productions on Instagram @kyron.productions">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -1196,7 +1377,12 @@ body.kp-lightbox-open{overflow:hidden}
           </div>
         </div>
       </div>
+
       <form class="lp-form" id="enquiryForm" novalidate>
+        <div class="enq-sheet-head">
+          <span class="enq-sheet-live" id="enqBriefLive">BRIEF · GROWTH · ADS + CONTENT</span>
+          <span class="enq-sheet-sla"><i aria-hidden="true"></i>24H REPLY</span>
+        </div>
         <div class="lp-form-row">
           <div class="dr-field">
             <label for="enqName">YOUR NAME</label>
@@ -1210,7 +1396,7 @@ body.kp-lightbox-open{overflow:hidden}
         <div class="lp-form-row">
           <div class="dr-field">
             <label for="enqBrand">BRAND / COMPANY</label>
-            <input id="enqBrand" type="text" placeholder="e.g. Northstar Roasters" required>
+            <input id="enqBrand" type="text" placeholder="e.g. Lumo Cafe" required>
           </div>
           <div class="dr-field">
             <label for="enqPlan">PREFERRED PACKAGE</label>
@@ -1237,7 +1423,7 @@ body.kp-lightbox-open{overflow:hidden}
         </div>
         <div class="dr-err" id="enqErr" hidden></div>
         <div class="dr-ok" id="enqOk" hidden></div>
-        <button type="submit" class="dr-cta">SCHEDULE DISCOVERY CALL →</button>
+        <button type="submit" class="dr-cta">Schedule Discovery Call →</button>
       </form>
     </div>
     </div>
@@ -1509,6 +1695,11 @@ import {
   CLIENT_INSTAGRAM_ACCOUNTS,
   splitClientsIntoMarqueeRows,
 } from '/src/reelsAndClients.ts';
+import {
+  resolveStudioTier,
+  resolveRhythmStep,
+  formatEnquiryBriefSummary,
+} from '/src/studioShowcaseData.ts';
 import previewRoadsterUrl from '/src/assets/images/preview_roadster_3d_1795206033781.jpg';
 import previewParticleUrl from '/src/assets/images/preview_particle_self_1795206003720.jpg';
 import previewJellyfishUrl from '/src/assets/images/preview_robot_jellyfish_1795206002881.jpg';
@@ -2315,9 +2506,20 @@ document.querySelectorAll('[data-anchor]').forEach(b => b.addEventListener('clic
   scrollToLandingSection(b.dataset.anchor);
   closeDrawer();
 }));
+function syncEnquiryLiveSummary() {
+  const liveEl = $('enqBriefLive');
+  if (!liveEl) return;
+  const planVal = $('enqPlan')?.value || 'Growth (Most Booked)';
+  const scopes = [...document.querySelectorAll('#enqScopeChips button[aria-pressed="true"]')].map(b => b.textContent || '');
+  liveEl.textContent = formatEnquiryBriefSummary(planVal, scopes);
+}
 document.querySelectorAll('#scopeChips button, #enqScopeChips button').forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  syncEnquiryLiveSummary();
 }));
+$('enqPlan')?.addEventListener('change', syncEnquiryLiveSummary);
+syncEnquiryLiveSummary();
+
 document.querySelectorAll('[data-open-case]').forEach(b => b.addEventListener('click', () => {
   openDrawer('case', Number(b.dataset.openCase));
 }));
@@ -2325,16 +2527,79 @@ function enquireWithScope(targetScope) {
   document.querySelectorAll('#enqScopeChips button').forEach(chip => {
     chip.setAttribute('aria-pressed', String(chip.textContent === targetScope));
   });
+  syncEnquiryLiveSummary();
   scrollToLandingSection('enquiry');
   $('enqName').focus({ preventScroll: true });
 }
 document.querySelectorAll('[data-enquire-scope]').forEach(b => b.addEventListener('click', () => {
   enquireWithScope(b.dataset.enquireScope);
 }));
+
+// Section 01 interactive Weekly Rhythm switcher + Inline Retainer Tier selector
+let activeAboutTierKey = 'growth';
+function selectAboutRhythm(stepId, animate = true) {
+  const step = resolveRhythmStep(stepId);
+  document.querySelectorAll('#aboutRhythmList [data-rhythm-id]').forEach(btn => {
+    btn.setAttribute('aria-selected', String(btn.dataset.rhythmId === step.id));
+  });
+  const detailEl = $('aboutRhythmDetail');
+  const delivEl = $('aboutRhythmDeliverable');
+  const boxEl = $('aboutRhythmDetailBox');
+  if (detailEl) detailEl.textContent = step.detail;
+  if (delivEl) delivEl.textContent = step.deliverable;
+  if (animate && boxEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.fromTo(boxEl, { opacity: 0.45, y: 6 }, { opacity: 1, y: 0, duration: 0.34, ease: 'power3.out', overwrite: true });
+  }
+}
+document.querySelectorAll('#aboutRhythmList [data-rhythm-id]').forEach(btn => {
+  btn.addEventListener('click', () => selectAboutRhythm(btn.dataset.rhythmId, true));
+});
+
+function selectAboutTier(tierKey, animate = true) {
+  const tier = resolveStudioTier(tierKey);
+  activeAboutTierKey = tier.key;
+  document.querySelectorAll('#aboutTierTabs [data-about-tier]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.aboutTier === tier.key));
+  });
+  const titleEl = $('aboutTierTitle');
+  const badgeEl = $('aboutTierBadge');
+  const summaryEl = $('aboutTierSummary');
+  const rowsEl = $('aboutTierRows');
+  const ctaEl = $('introGrowthCta');
+  if (titleEl) titleEl.textContent = `${tier.label} Retainer`;
+  if (badgeEl) badgeEl.textContent = tier.badge;
+  if (summaryEl) summaryEl.textContent = tier.summary;
+  if (ctaEl) ctaEl.textContent = tier.ctaLabel;
+  if (rowsEl) {
+    rowsEl.replaceChildren(
+      ...tier.rows.map(r => {
+        const row = document.createElement('div');
+        row.className = 'pkg-row';
+        const span = document.createElement('span');
+        span.textContent = r.label;
+        const strong = document.createElement('strong');
+        strong.textContent = r.value;
+        row.append(span, strong);
+        return row;
+      }),
+    );
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(rowsEl.children, { opacity: 0.3, y: 5 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: 'power3.out', overwrite: true });
+    }
+  }
+}
+document.querySelectorAll('#aboutTierTabs [data-about-tier]').forEach(btn => {
+  btn.addEventListener('click', () => selectAboutTier(btn.dataset.aboutTier, true));
+});
+selectAboutRhythm('shoot', false);
+selectAboutTier('growth', false);
+
 $('introEnquiryBtn').addEventListener('click', () => scrollToLandingSection('enquiry'));
 $('introPackagesBtn').addEventListener('click', () => openDrawer('growth'));
 $('introGrowthCta').addEventListener('click', () => {
-  $('enqPlan').value = 'Growth (Most Booked)';
+  const tier = resolveStudioTier(activeAboutTierKey);
+  $('enqPlan').value = tier.selectValue;
+  syncEnquiryLiveSummary();
   scrollToLandingSection('enquiry');
 });
 $('backTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

@@ -75,12 +75,14 @@ export function clampBotHorizontalForViewport(
  * Builds monotonically ordered scroll-trigger keyframes for the persistent 3D Chrome Bot.
  *
  * Choreography design:
- * - Hero: Centered in the golden pocket between the floating macOS navbar and the `+` crosshair.
- * - Ribbon: Banks smoothly out to the right wing watching the 3D showcase ribbon sweep past.
- * - Grid: Settles calmly in the upper-right gallery balcony away from all 6 cards & bottom cue.
- * - Landing sections: Follows a calm, architectural lower-flank companion rail (alternating
- *   lower-right <-> lower-left docks) so it NEVER hovers randomly over headings, under the
- *   navbar, or across featured project cards and form inputs.
+ * - Desktop (> 760px):
+ *   - Hero: Centered in the golden pocket between the floating macOS navbar and the `+` crosshair.
+ *   - Ribbon: Banks smoothly out to the right wing watching the 3D showcase ribbon sweep past.
+ *   - Grid: Settles calmly in the upper-right gallery balcony away from all 6 cards & bottom cue.
+ *   - Landing sections: Calm architectural lower-flank companion rail (alternating lower-right <-> lower-left).
+ * - Mobile (<= 760px):
+ *   - Compact scale (70px on hero, 44-46px across landing sections) tucked tightly in the
+ *     bottom-right corner so Kyro never collides with or hides section copy, rows, cards, or inputs.
  */
 export function buildBotScrollKeyframes(
   anchors: BotSectionAnchors,
@@ -92,8 +94,8 @@ export function buildBotScrollKeyframes(
   const maxY = Math.max(trackTop + span + 200, anchors.maxScrollY);
   const teamY = anchors.teamY ?? Math.round((anchors.aboutY + anchors.projectsY) * 0.5);
 
-  // Adaptive horizontal dock: sits gracefully in the outer framing rail clear of 1240px cards
-  const flankX = isMobile ? 0.7 : viewportWidth < 1360 ? 0.88 : 0.915;
+  // Adaptive horizontal dock: outer framing rail on desktop, tight bottom-right corner on mobile
+  const flankX = isMobile ? 0.87 : viewportWidth < 1360 ? 0.88 : 0.915;
 
   const raw: BotScrollKeyframe[] = isMobile
     ? [
@@ -101,127 +103,127 @@ export function buildBotScrollKeyframes(
           id: 'hero',
           scrollY: trackTop,
           xNdc: 0.0,
-          yNdc: 0.52,
-          sizePx: 116,
+          yNdc: 0.58,
+          sizePx: 62,
           baseYaw: 0.0,
           basePitch: 0.04,
           roll: 0.0,
-          bobAmp: 0.12,
+          bobAmp: 0.08,
         },
         {
           id: 'ribbon',
           scrollY: trackTop + span * 0.42,
           xNdc: flankX,
-          yNdc: 0.56,
-          sizePx: 82,
-          baseYaw: -0.26,
-          basePitch: 0.06,
-          roll: -0.09,
-          bobAmp: 0.13,
+          yNdc: -0.87,
+          sizePx: 38,
+          baseYaw: -0.24,
+          basePitch: -0.02,
+          roll: -0.04,
+          bobAmp: 0.07,
           twirlOnEnter: true,
         },
         {
           id: 'grid',
           scrollY: trackTop + span * 0.9,
           xNdc: flankX,
-          yNdc: 0.58,
-          sizePx: 78,
-          baseYaw: -0.24,
-          basePitch: 0.05,
-          roll: 0.03,
-          bobAmp: 0.11,
+          yNdc: -0.87,
+          sizePx: 38,
+          baseYaw: -0.22,
+          basePitch: -0.02,
+          roll: 0.02,
+          bobAmp: 0.07,
         },
         {
           id: 'about',
           scrollY: anchors.aboutY - 120,
           xNdc: flankX,
-          yNdc: -0.7,
-          sizePx: 80,
+          yNdc: -0.88,
+          sizePx: 38,
           baseYaw: -0.24,
-          basePitch: -0.04,
-          roll: -0.04,
-          bobAmp: 0.12,
+          basePitch: -0.03,
+          roll: -0.03,
+          bobAmp: 0.06,
           twirlOnEnter: true,
         },
         {
           id: 'team',
           scrollY: teamY - 120,
-          xNdc: -flankX,
-          yNdc: -0.7,
-          sizePx: 78,
-          baseYaw: 0.24,
-          basePitch: -0.04,
-          roll: 0.04,
-          bobAmp: 0.12,
+          xNdc: flankX,
+          yNdc: -0.88,
+          sizePx: 38,
+          baseYaw: -0.24,
+          basePitch: -0.03,
+          roll: -0.03,
+          bobAmp: 0.06,
           twirlOnEnter: true,
         },
         {
           id: 'projects',
           scrollY: anchors.projectsY - 120,
           xNdc: flankX,
-          yNdc: -0.7,
-          sizePx: 78,
+          yNdc: -0.88,
+          sizePx: 38,
           baseYaw: -0.24,
-          basePitch: -0.04,
-          roll: -0.04,
-          bobAmp: 0.11,
+          basePitch: -0.03,
+          roll: -0.03,
+          bobAmp: 0.06,
         },
         {
           id: 'services',
           scrollY: anchors.servicesY - 120,
-          xNdc: -flankX,
-          yNdc: -0.7,
-          sizePx: 78,
-          baseYaw: 0.24,
-          basePitch: -0.04,
-          roll: 0.04,
-          bobAmp: 0.12,
+          xNdc: flankX,
+          yNdc: -0.88,
+          sizePx: 38,
+          baseYaw: -0.24,
+          basePitch: -0.03,
+          roll: -0.03,
+          bobAmp: 0.06,
           twirlOnEnter: true,
         },
         {
           id: 'testimonials',
           scrollY: anchors.testimonialsY - 120,
           xNdc: flankX,
-          yNdc: -0.76,
-          sizePx: 74,
+          yNdc: -0.88,
+          sizePx: 38,
           baseYaw: -0.24,
-          basePitch: -0.04,
-          roll: -0.04,
-          bobAmp: 0.1,
+          basePitch: -0.03,
+          roll: -0.03,
+          bobAmp: 0.06,
         },
         {
           id: 'enquiry',
           scrollY: anchors.enquiryY - 120,
-          xNdc: -flankX,
-          yNdc: -0.7,
-          sizePx: 78,
-          baseYaw: 0.26,
-          basePitch: -0.05,
-          roll: 0.02,
-          bobAmp: 0.12,
+          xNdc: flankX,
+          yNdc: -0.88,
+          sizePx: 38,
+          baseYaw: -0.24,
+          basePitch: -0.03,
+          roll: -0.02,
+          bobAmp: 0.06,
         },
         {
           id: 'faq',
           scrollY: anchors.faqY - 120,
           xNdc: flankX,
-          yNdc: -0.7,
-          sizePx: 78,
+          yNdc: -0.88,
+          sizePx: 38,
           baseYaw: -0.24,
-          basePitch: -0.04,
-          roll: -0.03,
-          bobAmp: 0.11,
+          basePitch: -0.03,
+          roll: -0.02,
+          bobAmp: 0.06,
           twirlOnEnter: true,
         },
         {
           id: 'footer',
           scrollY: maxY,
           xNdc: flankX,
-          yNdc: -0.68,
-          sizePx: 82,
+          yNdc: -0.88,
+          sizePx: 38,
           baseYaw: -0.2,
-          basePitch: -0.03,
+          basePitch: -0.02,
           roll: 0.0,
-          bobAmp: 0.13,
+          bobAmp: 0.07,
         },
       ]
     : [
@@ -360,7 +362,7 @@ export function buildBotScrollKeyframes(
   return raw.map(kf => {
     const scrollY = Math.max(prevY + 1, Math.round(kf.scrollY));
     prevY = scrollY;
-    const safeX = clampBotHorizontalForViewport(kf.xNdc, kf.sizePx, viewportWidth, isMobile ? 10 : 12);
+    const safeX = clampBotHorizontalForViewport(kf.xNdc, kf.sizePx, viewportWidth, isMobile ? 6 : 12);
     return { ...kf, scrollY, xNdc: safeX };
   });
 }
@@ -436,8 +438,9 @@ export function evaluateBotScrollPose(
       ? Math.sin(easeT * Math.PI) * (bothLower ? -0.07 : 0.08)
       : 0;
 
+  const minYBound = Math.max(-0.88, Math.min(-0.76, a.yNdc, b.yNdc));
   const xNdc = clamp(lerp(a.xNdc, b.xNdc, easeT), -0.92, 0.92);
-  const yNdc = clamp(lerp(a.yNdc, b.yNdc, easeT) + arcOffset, -0.76, 0.72);
+  const yNdc = clamp(lerp(a.yNdc, b.yNdc, easeT) + arcOffset, minYBound, 0.72);
 
   // Subtle graceful flight banking proportional to lateral sweep
   const horizBank = clamp(-(b.xNdc - a.xNdc) * Math.sin(easeT * Math.PI) * 0.12, -0.2, 0.2);
@@ -481,3 +484,15 @@ export function computeRelativeLookAt(
     z: clamp(-dx * 0.13 + velRoll, -0.24, 0.24),
   };
 }
+
+/**
+ * Parses the CSS `--bot-scale` custom property (controlled by responsive media queries)
+ * and clamps it to safe visual bounds so desktop stays 1.0 and small mobile scales cleanly.
+ */
+export function parseCssBotScale(rawValue: string | null | undefined): number {
+  if (!rawValue) return 1;
+  const parsed = Number.parseFloat(rawValue.trim());
+  if (!Number.isFinite(parsed) || parsed <= 0) return 1;
+  return clamp(parsed, 0.45, 1.25);
+}
+

@@ -161,24 +161,26 @@ export function computeBotBubblePlacement(
   bubbleW: number,
   bubbleH: number,
 ): BubblePlacement {
-  const pad = viewportW <= 760 ? 12 : 18;
+  const pad = viewportW <= 760 ? 10 : 18;
   const botCenterX = (botXNdc * 0.5 + 0.5) * viewportW;
   const botCenterY = (0.5 - botYNdc * 0.5) * viewportH;
   const halfBot = botSizePx * 0.5;
-  const gap = viewportW <= 760 ? 10 : 16;
+  const gap = viewportW <= 760 ? 8 : 16;
 
-  // On mobile, anchor cleanly beside or below the bot within viewport width
+  // On mobile, tuck the compact bubble neatly at the bottom margin beside the small corner bot
   if (viewportW <= 760) {
     if (botYNdc > 0.2) {
-      // Hero center on mobile -> float cleanly to the right or just below navbar/bot
+      // Hero center on mobile -> float tightly just below the compact hero bot
       const left = clamp(botCenterX - bubbleW * 0.5, pad, viewportW - bubbleW - pad);
-      const top = clamp(botCenterY + halfBot + 8, 76, viewportH - bubbleH - pad);
+      const top = clamp(botCenterY + halfBot + 6, 70, viewportH - bubbleH - pad);
       return { left: Math.round(left), top: Math.round(top), side: 'below' };
     }
     const side: 'left' | 'right' = botXNdc >= 0 ? 'left' : 'right';
     const rawLeft = side === 'left' ? botCenterX - halfBot - gap - bubbleW : botCenterX + halfBot + gap;
     const left = clamp(rawLeft, pad, viewportW - bubbleW - pad);
-    const top = clamp(botCenterY - bubbleH * 0.5, 76, viewportH - bubbleH - pad);
+    // Align bottom edge neatly with bottom viewport margin so content above remains 100% clear
+    const bottomAlignedTop = Math.min(viewportH - bubbleH - pad, botCenterY + halfBot - bubbleH + 4);
+    const top = clamp(bottomAlignedTop, 70, viewportH - bubbleH - pad);
     return { left: Math.round(left), top: Math.round(top), side };
   }
 

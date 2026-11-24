@@ -2,6 +2,7 @@ import {
   buildBotScrollKeyframes,
   evaluateBotScrollPose,
   computeRelativeLookAt,
+  parseCssBotScale,
   type BotSectionAnchors,
   type BotScrollKeyframe,
 } from './botScrollChoreography.ts';
@@ -418,6 +419,7 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
   let viewH = Math.max(320, window.innerHeight);
   let visibleHAtZ0 = 10;
   let visibleWAtZ0 = 16;
+  let cssBotScale = 1;
   let keyframes: BotScrollKeyframe[] = [];
 
   function refreshMetrics() {
@@ -427,6 +429,9 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
     camera.updateProjectionMatrix();
     renderer.setSize(viewW, viewH, false);
 
+    cssBotScale = parseCssBotScale(
+      window.getComputedStyle(document.documentElement).getPropertyValue('--bot-scale'),
+    );
     visibleHAtZ0 = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
     visibleWAtZ0 = visibleHAtZ0 * camera.aspect;
     keyframes = buildBotScrollKeyframes(getAnchors(), viewW <= 760, viewW);
@@ -659,6 +664,21 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
     raycastPending = true;
   };
 
+  const hideBtnEl = document.getElementById('botBubbleHideBtn') as HTMLButtonElement | null;
+  let mobileBubbleOpen = false;
+  const syncMobileBubbleVisibility = () => {
+    if (!speechEl) return;
+    const hideNow = viewW <= 760 && !mobileBubbleOpen;
+    speechEl.classList.toggle('mobile-collapsed', hideNow);
+  };
+  syncMobileBubbleVisibility();
+  const onHideBubble = (e: MouseEvent) => {
+    e.stopPropagation();
+    mobileBubbleOpen = false;
+    syncMobileBubbleVisibility();
+  };
+  if (hideBtnEl) hideBtnEl.addEventListener('click', onHideBubble);
+
   const onPointerDown = (e: PointerEvent) => {
     const target = e.target as HTMLElement | null;
     if (target?.closest('a, button, input, select, textarea, label, #drawer-panel')) return;
@@ -669,12 +689,17 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
     pointerNdc.set(nx, ny);
     raycaster.setFromCamera(pointerNdc, camera);
     if (raycaster.intersectObjects(_hitMeshes, false).length > 0) {
+      if (viewW <= 760) {
+        mobileBubbleOpen = !mobileBubbleOpen;
+        syncMobileBubbleVisibility();
+      }
       triggerPulse();
     }
   };
 
   const onResize = () => {
     refreshMetrics();
+    syncMobileBubbleVisibility();
   };
 
   let scrollRefreshTimer = 0;
@@ -783,11 +808,14 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
     const worldY = curYNdc * (visibleHAtZ0 * 0.5);
     botRoot.position.set(worldX, worldY, 0);
 
+    // Apply CSS media-query scale factor (--bot-scale) cleanly to both 3D mesh and bubble anchor
+    const effectiveSizePx = curSizePx * cssBotScale;
+
     // Keep Kyro's frosted speech bubble anchored smoothly right beside the 3D robot
     if (speechEl) {
       const bw = speechEl.offsetWidth || 236;
       const bh = speechEl.offsetHeight || 66;
-      const placement = computeBotBubblePlacement(curXNdc, curYNdc, curSizePx, viewW, viewH, bw, bh);
+      const placement = computeBotBubblePlacement(curXNdc, curYNdc, effectiveSizePx, viewW, viewH, bw, bh);
       lastBubbleSide = placement.side;
       speechEl.dataset.side = placement.side;
       speechEl.style.transform = `translate3d(${placement.left}px, ${placement.top}px, 0)`;
@@ -807,7 +835,7 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
     // Scale robot accurately in pixels (vertical span of composite bot ≈ 3.15 world units)
     const worldPerPx = visibleHAtZ0 / Math.max(1, viewH);
     const hoverScale = 1 + hoverAmt * 0.07;
-    const finalScale = ((curSizePx * worldPerPx) / 3.15) * hoverScale;
+    const finalScale = ((effectiveSizePx * worldPerPx) / 3.15) * hoverScale;
     botRoot.scale.setScalar(finalScale);
 
     // 4. Relative mouse look-at (from robot's CURRENT screen position toward cursor!)
@@ -844,13 +872,14 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
         glitchJitterX = jitterSign * 0.045 * glitchWindow;
         glitchJitterY = (((stepPhase * 19) % 3) - 1) * 0.025 * glitchWindow;
 
+        const fxScale = viewW <= 760 ? 0.45 : 1.0;
         speechAuraPlane.visible = true;
-        speechAuraPlane.scale.setScalar(0.92 + auraAmt * 0.28 + Math.sin(now * 0.012) * 0.04);
-        speechAuraMat.opacity = auraAmt * 0.72;
+        speechAuraPlane.scale.setScalar((0.92 + auraAmt * 0.28 + Math.sin(now * 0.012) * 0.04) * fxScale);
+        speechAuraMat.opacity = auraAmt * (viewW <= 760 ? 0.4 : 0.72);
 
-        glitchRingMesh.visible = glitchWindow > 0.01 || auraAmt > 0.15;
+        glitchRingMesh.visible = viewW > 760 && (glitchWindow > 0.01 || auraAmt > 0.15);
         glitchRingMesh.rotation.z -= realDt * (1.8 + glitchWindow * 3.6);
-        glitchRingMesh.scale.setScalar(0.94 + (1 - fxT) * 0.24);
+        glitchRingMesh.scale.setScalar((0.94 + (1 - fxT) * 0.24) * fxScale);
         glitchRingMesh.position.x = glitchJitterX * 1.4;
         glitchRingMat.opacity = auraAmt * (0.34 + 0.36 * glitchWindow);
       }
@@ -863,10 +892,11 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
         }
       }
     } else if (isCurrentlySpeaking && !reducedMotion) {
+      const fxScale = viewW <= 760 ? 0.45 : 1.0;
       auraAmt = 0.28 + 0.1 * Math.sin(now * 0.016);
       speechAuraPlane.visible = true;
-      speechAuraPlane.scale.setScalar(1.0 + Math.sin(now * 0.014) * 0.05);
-      speechAuraMat.opacity = auraAmt * 0.65;
+      speechAuraPlane.scale.setScalar((1.0 + Math.sin(now * 0.014) * 0.05) * fxScale);
+      speechAuraMat.opacity = auraAmt * (viewW <= 760 ? 0.36 : 0.65);
       glitchRingMesh.visible = false;
     } else {
       speechAuraPlane.visible = false;
@@ -981,7 +1011,9 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
         soundsTriggered: audioStats.soundsTriggered,
         xNdc: Number(curXNdc.toFixed(3)),
         yNdc: Number(curYNdc.toFixed(3)),
-        sizePx: Math.round(curSizePx),
+        sizePx: Math.round(curSizePx * cssBotScale),
+        cssBotScale: Number(cssBotScale.toFixed(3)),
+        bubbleCollapsed: Boolean(speechEl?.classList.contains('mobile-collapsed')),
         reveal: Number(botUniforms.uReveal.value.toFixed(3)),
         lookY: Number(curLookY.toFixed(3)),
         lookX: Number(curLookX.toFixed(3)),
@@ -1016,6 +1048,7 @@ export function initFloatingChromeBot(opts: InitFloatingChromeBotOptions): () =>
     clearTimeout(rafId);
     clearTimeout(scrollRefreshTimer);
     if (soundToggleEl) soundToggleEl.removeEventListener('click', onSoundToggle);
+    if (hideBtnEl) hideBtnEl.removeEventListener('click', onHideBubble);
     roboAudio.dispose();
     for (const st of scrollTriggerInstances) {
       if (st && typeof st.kill === 'function') st.kill();

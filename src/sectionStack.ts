@@ -398,7 +398,7 @@ export function initSectionStackDeck(opts: InitSectionStackOptions) {
       entry.revealEls.forEach(el => el.classList.add('in'));
 
       const rect = ownAnchor.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.88) {
+      if (entry.entered || rect.top <= window.innerHeight * 0.88) {
         revealImmediately(entry);
       } else if (gsap) {
         entry.entranceEls.forEach((el, idx) => {

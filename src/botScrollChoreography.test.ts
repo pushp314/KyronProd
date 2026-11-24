@@ -5,6 +5,7 @@ import {
   evaluateBotScrollPose,
   computeRelativeLookAt,
   clampBotHorizontalForViewport,
+  parseCssBotScale,
   type BotSectionAnchors,
 } from './botScrollChoreography.ts';
 
@@ -63,19 +64,36 @@ describe('botScrollChoreography', () => {
     );
   });
 
-  it('keeps robot strictly inside viewport-safe NDC bounds on desktop, MacBook 1280px, and mobile', () => {
+  it('keeps robot strictly inside viewport-safe NDC bounds on desktop, MacBook 1280px, and compact mobile corner dock', () => {
     for (const [isMobile, width] of [
       [false, 1440],
       [false, 1280],
-      [true, 390],
     ] as const) {
       const kfs = buildBotScrollKeyframes(SAMPLE_ANCHORS, isMobile, width);
       for (let y = -100; y <= SAMPLE_ANCHORS.maxScrollY + 200; y += 350) {
         const pose = evaluateBotScrollPose(y, kfs);
-        assert.ok(pose.xNdc >= -0.92 && pose.xNdc <= 0.92, `xNdc ${pose.xNdc} within safe bounds`);
-        assert.ok(pose.yNdc >= -0.76 && pose.yNdc <= 0.72, `yNdc ${pose.yNdc} within safe bounds`);
-        assert.ok(pose.sizePx >= 72 && pose.sizePx <= 176, `sizePx ${pose.sizePx} readable`);
+        assert.ok(pose.xNdc >= -0.92 && pose.xNdc <= 0.92, `desktop xNdc ${pose.xNdc} within safe bounds`);
+        assert.ok(pose.yNdc >= -0.76 && pose.yNdc <= 0.72, `desktop yNdc ${pose.yNdc} within safe bounds`);
+        assert.ok(pose.sizePx >= 94 && pose.sizePx <= 176, `desktop sizePx ${pose.sizePx} unchanged`);
       }
+    }
+
+    // Mobile: compact hero + tiny 38px bottom-right corner dock across landing sections so content is never obscured
+    const mobileKfs = buildBotScrollKeyframes(SAMPLE_ANCHORS, true, 390);
+    const mobileHero = evaluateBotScrollPose(0, mobileKfs);
+    assert.ok(mobileHero.sizePx >= 56 && mobileHero.sizePx <= 66, `mobile hero compact (${mobileHero.sizePx})`);
+
+    for (const y of [
+      SAMPLE_ANCHORS.aboutY - 120,
+      (SAMPLE_ANCHORS.teamY ?? 9000) - 120,
+      SAMPLE_ANCHORS.projectsY - 120,
+      SAMPLE_ANCHORS.testimonialsY - 120,
+      SAMPLE_ANCHORS.enquiryY - 120,
+    ]) {
+      const pose = evaluateBotScrollPose(y, mobileKfs);
+      assert.ok(pose.sizePx >= 34 && pose.sizePx <= 42, `mobile section bot ultra-compact (${pose.sizePx})`);
+      assert.ok(pose.xNdc >= 0.8 && pose.xNdc <= 0.92, `mobile docked bottom-right (${pose.xNdc})`);
+      assert.ok(pose.yNdc <= -0.84 && pose.yNdc >= -0.88, `mobile tucked at bottom edge (${pose.yNdc})`);
     }
 
     const clampedNarrow = clampBotHorizontalForViewport(0.98, 120, 1024, 20);
@@ -94,5 +112,16 @@ describe('botScrollChoreography', () => {
 
     const fastScroll = computeRelativeLookAt(0, 0, 0, 0, 5000);
     assert.ok(fastScroll.x > 0.12 && fastScroll.x <= 0.58);
+  });
+
+  it('parses and clamps CSS --bot-scale media-query values safely', () => {
+    assert.equal(parseCssBotScale(''), 1);
+    assert.equal(parseCssBotScale(null), 1);
+    assert.equal(parseCssBotScale('1'), 1);
+    assert.equal(parseCssBotScale(' .72 '), 0.72);
+    assert.equal(parseCssBotScale('0.62'), 0.62);
+    assert.equal(parseCssBotScale('0.1'), 0.45);
+    assert.equal(parseCssBotScale('3.5'), 1.25);
+    assert.equal(parseCssBotScale('auto'), 1);
   });
 });

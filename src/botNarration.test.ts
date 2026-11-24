@@ -59,7 +59,15 @@ describe('botNarration & speech bubble placement', () => {
     assert.ok(leftDock.left >= 100, 'left-flank bubble clears right side of left-docked robot');
 
     // Mobile Hero -> stays cleanly inside 390px viewport
-    const mobileHero = computeBotBubblePlacement(0, 0.52, 102, 390, 844, 232, 64);
-    assert.ok(mobileHero.left >= 12 && mobileHero.left + 232 <= 378, 'mobile bubble never overflows');
+    const mobileHero = computeBotBubblePlacement(0, 0.58, 70, 390, 844, 174, 52);
+    assert.ok(mobileHero.left >= 10 && mobileHero.left + 174 <= 380, 'mobile hero bubble never overflows');
+
+    // Mobile bottom-right corner dock -> compact bubble sits left of bot along bottom edge
+    const mobileCorner = computeBotBubblePlacement(0.84, -0.86, 45, 390, 844, 174, 52);
+    const botLeftEdge = (0.84 * 0.5 + 0.5) * 390 - 22.5;
+    assert.equal(mobileCorner.side, 'left');
+    assert.ok(mobileCorner.left >= 10, 'mobile corner bubble stays inside left margin');
+    assert.ok(mobileCorner.left + 174 <= botLeftEdge - 4, 'mobile corner bubble clears compact bot');
+    assert.ok(mobileCorner.top + 52 <= 844 - 10 && mobileCorner.top >= 740, 'mobile corner bubble hugs bottom edge');
   });
 });
